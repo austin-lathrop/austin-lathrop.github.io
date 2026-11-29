@@ -11,3 +11,5 @@
   caption: ""
   credit: ""
   link: ""
+- image: "   "
+  caption: Fixture item with a blank-looking image must be skipped.

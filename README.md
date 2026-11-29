@@ -38,7 +38,9 @@ Click **Profile** to change:
 - **Availability line**: leave it blank to hide it.
 - **Portrait**: upload a head-and-shoulders photo. The space stays hidden until you add one.
 - **CV (PDF)**: upload a public version without your phone number. The Download CV buttons appear once a file is there.
-- **About paragraphs**, **Skills list** and **Publ## Photo carousel
+- **About paragraphs**, **Skills list** and **Published in** outlets.
+
+## Photo carousel
 
 The Photo section on your home page is one carousel. Visitors swipe through it on a phone, or use the arrow buttons on a computer.
 
@@ -57,8 +59,6 @@ Before you upload an iPhone photo, turn off its location: tap **Options** at the
 This section stays hidden until you add your first video.
 
 - **Videos → Add.** Paste a YouTube or Vimeo link and it plays on the page. Switch on **Feature as the large video** for your best one.
-
- for your best one.
 
 ## Add a chart (Data section)
 

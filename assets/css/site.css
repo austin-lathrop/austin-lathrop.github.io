@@ -105,8 +105,8 @@ img { max-width: 100%; }
 .carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: -8px 0 16px; }
 .carousel-controls[hidden] { display: none; }
 .carousel-controls button { width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font: inherit; font-size: var(--t-18); line-height: 1; cursor: pointer; }
-.carousel-controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
-.carousel-controls button:disabled { border-color: var(--rule); color: var(--rule); cursor: default; }
+.carousel-controls button:hover:not([aria-disabled="true"]) { background: var(--ink); color: var(--paper); }
+.carousel-controls button[aria-disabled="true"] { border-color: var(--rule); color: var(--rule); cursor: default; }
 .carousel-controls button:focus-visible, .carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .counter { margin: 0; min-width: 4.5em; text-align: center; font-size: var(--t-14); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .carousel-track { position: relative; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; padding-bottom: 8px; }

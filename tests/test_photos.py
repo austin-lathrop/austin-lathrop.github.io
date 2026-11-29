@@ -29,7 +29,7 @@ def photo_data():
 
 
 def with_image(items):
-    return [p for p in items if isinstance(p, dict) and p.get("image") not in (None, "")]
+    return [p for p in items if isinstance(p, dict) and str(p.get("image") or "").strip()]
 
 
 class PhotoFilesTest(unittest.TestCase):
@@ -44,7 +44,10 @@ class PhotoFilesTest(unittest.TestCase):
             elif f.suffix.lower() == ".png":
                 for bad in (b"eXIf", b"tEXt", b"iTXt", b"zTXt"):
                     self.assertNotIn(bad, png_chunks(data), f"{f.name} has {bad!r}")
-            else:
+            elif f.suffix.lower() == ".webp":
+                self.assertNotIn(b"EXIF", data[:4096] + data[-65536:], f.name)
+                self.assertNotIn(b"XMP ", data[:4096] + data[-65536:], f.name)
+            elif f.suffix.lower() != ".gif":
                 self.fail(f"unexpected file type {f.name}")
 
     def test_every_listed_image_exists(self):

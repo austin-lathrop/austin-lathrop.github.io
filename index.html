@@ -89,7 +89,7 @@ layout: default
       <h2>Photo</h2>
       <p>Photojournalism and design. Swipe, or use the arrows.</p>
     </div>
-    <div class="carousel" aria-roledescription="carousel" aria-label="Photographs">
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photographs">
       <div class="carousel-controls" hidden>
         <button type="button" class="carousel-prev" aria-controls="photo-track" aria-label="Previous photo">&larr;</button>
         <p class="counter" aria-live="polite"><span class="now">1</span> / <span class="total">{{ photo_items.size }}</span></p>
@@ -98,7 +98,7 @@ layout: default
       <div class="carousel-track" id="photo-track" tabindex="0">
         {%- for p in photo_items %}
         <figure class="slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
-          <div class="slide-frame"><img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: p.caption | default: '' | strip | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
+          <div class="slide-frame"><img src="{{ p.image | strip | relative_url }}" alt="{{ p.alt | default: '' | strip | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
           {%- assign cap = p.caption | default: "" | strip -%}
           {%- assign credit = p.credit | default: "" | strip -%}
           {%- capture href %}{% include abs-url.html url=p.link %}{% endcapture -%}
