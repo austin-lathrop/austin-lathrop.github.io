@@ -3,7 +3,7 @@
 {%- if heading and page.url != "/" -%}{%- assign doc_title = heading | append: " | " | append: p.name -%}{%- else -%}{%- assign heading = p.name -%}{%- assign doc_title = p.name -%}{%- if site.tagline -%}{%- assign doc_title = p.name | append: " | " | append: site.tagline -%}{%- endif -%}{%- endif -%}
 {%- assign doc_desc = page.dek | default: page.description | default: site.description -%}
 {%- capture canonical -%}{% include abs-url.html url=page.original_url %}{%- endcapture -%}
-{%- assign og_image = page.image | default: page.cover | default: page.og_image -%}
+{%- assign og_image = page.image | default: page.cover | default: page.preview | default: page.og_image -%}
 <!doctype html>
 <html lang="en">
 <head>

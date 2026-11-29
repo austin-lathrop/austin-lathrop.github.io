@@ -46,5 +46,27 @@ class ChartPagesTest(unittest.TestCase):
         self.assertEqual(nxt[0]["attrs"]["href"], "/data/flourish-link/")
 
 
+@unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
+class DataGridTest(unittest.TestCase):
+    def setUp(self):
+        self.home = load("index.html")
+        self.data = self.home.nodes("section", id="data")[0]
+
+    def test_data_grid_tiles(self):
+        hrefs = [a.attrs["href"] for a in self.home.nodes("a", within=self.data)]
+        self.assertEqual(hrefs, ["/data/bare/", "/data/flourish-link/", "/data/dw-link/", "/data/raw-code/"])
+
+    def test_tile_without_preview_has_no_img(self):
+        bare = [a for a in self.home.nodes("a", within=self.data) if a.attrs["href"] == "/data/bare/"][0]
+        self.assertEqual(self.home.nodes("img", within=bare), [])
+        self.assertTrue(self.home.nodes(cls="no-preview", within=bare))
+
+    def test_tile_line_built_from_present_parts(self):
+        lines = [p.text() for p in self.home.nodes("p", within=self.data)]
+        self.assertIn("Datawrapper, data from Fixture source", lines)
+        self.assertIn("Flourish", lines)
+        self.assertFalse([l for l in lines if l.startswith(",") or l.endswith("from")], lines)
+
+
 if __name__ == "__main__":
     unittest.main()

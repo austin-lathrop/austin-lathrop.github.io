@@ -43,6 +43,15 @@ class SearchTest(unittest.TestCase):
         # Story pages point search engines at the outlet's original, so they stay out of the sitemap.
         self.assertFalse([l for l in locs if "/stories/" in l], locs)
 
+    def test_sitemap_lists_charts(self):
+        if not (site_dir() / "data").is_dir():
+            self.skipTest("no charts yet")
+        tree = ET.parse(site_dir() / "sitemap.xml")
+        locs = [e.text for e in tree.getroot().findall("s:url/s:loc", NS)]
+        charts = sorted(p.parent.name for p in (site_dir() / "data").glob("*/index.html"))
+        for slug in charts:
+            self.assertIn(f"{SITE}/data/{slug}/", locs)
+
     def test_robots_points_to_sitemap(self):
         robots = (site_dir() / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *", robots)

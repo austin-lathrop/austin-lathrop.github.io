@@ -8,14 +8,16 @@ def nav_labels(page):
     return [a.text() for a in page.nodes("a", within=nav[0])]
 
 
-@unittest.skipIf(fixtures_on(), "launch state only")
-class LaunchStateTest(unittest.TestCase):
-    def test_sections_hidden_at_launch(self):
+class SectionVisibilityTest(unittest.TestCase):
+    def test_nav_matches_content(self):
         home = load("index.html")
-        self.assertEqual(home.nodes(id="photo"), [])
-        self.assertEqual(home.nodes(id="video"), [])
-        self.assertEqual(nav_labels(home), ["Writing", "About"])
-        self.assertFalse((site_dir() / "photo").exists())
+        labels = nav_labels(home)
+        for label, anchor, folder in (("Photo", "photo", "photo"), ("Data", "data", "data")):
+            has_pages = (site_dir() / folder).is_dir()
+            self.assertEqual(label in labels, has_pages, f"{label} link vs pages")
+            self.assertEqual(bool(home.nodes(id=anchor)), has_pages, f"#{anchor} section vs pages")
+        self.assertEqual(labels[0], "Writing")
+        self.assertEqual(labels[-1], "About")
 
 
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
@@ -24,7 +26,7 @@ class PopulatedSectionsTest(unittest.TestCase):
         self.home = load("index.html")
 
     def test_nav_shows_new_sections(self):
-        self.assertEqual(nav_labels(self.home), ["Writing", "Photo", "Video", "About"])
+        self.assertEqual(nav_labels(self.home), ["Writing", "Photo", "Data", "Video", "About"])
 
     def test_essay_grid_and_page(self):
         photo = self.home.nodes("section", id="photo")

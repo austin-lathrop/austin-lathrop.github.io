@@ -101,6 +101,33 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- assign charts = site.charts | reverse -%}
+  {%- if charts.size > 0 %}
+  <section class="section" id="data">
+    <div class="section-head">
+      <h2>Data</h2>
+      <p>Charts and maps. Each opens live, so you can explore the data.</p>
+    </div>
+    <div class="essays charts">
+      {%- for c in charts %}
+      <a href="{{ c.url | relative_url }}">
+        {%- if c.preview and c.preview != "" %}
+        <img class="chart-preview" src="{{ c.preview | relative_url }}" alt="{{ c.preview_alt | default: c.title | escape }}" loading="lazy">
+        {%- else %}
+        <div class="no-preview"><span>{{ c.title | escape }}</span></div>
+        {%- endif %}
+        <h3>{{ c.title | escape }}</h3>
+        {%- assign has_tool = false -%}{%- if c.tool and c.tool != "" -%}{%- assign has_tool = true -%}{%- endif -%}
+        {%- assign has_src = false -%}{%- if c.data_source and c.data_source != "" -%}{%- assign has_src = true -%}{%- endif -%}
+        {%- if has_tool or has_src %}
+        <p>{% if has_tool %}{{ c.tool | escape }}{% endif %}{% if has_tool and has_src %}, data from {% elsif has_src %}Data from {% endif %}{% if has_src %}{{ c.data_source | escape }}{% endif %}</p>
+        {%- endif %}
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
   {%- assign videos = site.data.videos -%}
   {%- if videos.size > 0 %}
   {%- assign lead_video = videos | where: "lead", true | first | default: videos.first -%}
