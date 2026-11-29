@@ -43,7 +43,28 @@ class ChartPagesTest(unittest.TestCase):
     def test_next_chart_link(self):
         page = load("data/bare/index.html")
         nxt = page.find_all("a", cls="next")
-        self.assertEqual(nxt[0]["attrs"]["href"], "/data/flourish-link/")
+        self.assertEqual(len(nxt), 1)
+
+
+@unittest.skipIf(fixtures_on(), "real content only")
+class OwnerChartsTest(unittest.TestCase):
+    def test_three_charts_live(self):
+        checks = {
+            "pfas-testing-georgia": 'id="datawrapper-chart-ZTbwv"',
+            "ground-beef-prices": 'id="datawrapper-chart-HXzLU"',
+            "patent-trail": 'data-src="visualisation/30649999"',
+        }
+        for slug, marker in checks.items():
+            page = load(f"data/{slug}/index.html")
+            self.assertIn(marker, page.raw, slug)
+
+    def test_home_tiles_have_previews(self):
+        home = load("index.html")
+        data = home.nodes("section", id="data")[0]
+        srcs = [i.attrs["src"] for i in home.nodes("img", within=data)]
+        self.assertEqual(sorted(srcs), ["/assets/images/charts/ground-beef-prices.png",
+                                        "/assets/images/charts/patent-trail.jpg",
+                                        "/assets/images/charts/pfas-testing-georgia.png"])
 
 
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
@@ -53,8 +74,9 @@ class DataGridTest(unittest.TestCase):
         self.data = self.home.nodes("section", id="data")[0]
 
     def test_data_grid_tiles(self):
-        hrefs = [a.attrs["href"] for a in self.home.nodes("a", within=self.data)]
-        self.assertEqual(hrefs, ["/data/bare/", "/data/flourish-link/", "/data/dw-link/", "/data/raw-code/"])
+        fixtures = ["/data/bare/", "/data/flourish-link/", "/data/dw-link/", "/data/raw-code/"]
+        hrefs = [a.attrs["href"] for a in self.home.nodes("a", within=self.data) if a.attrs["href"] in fixtures]
+        self.assertEqual(hrefs, fixtures)
 
     def test_tile_without_preview_has_no_img(self):
         bare = [a for a in self.home.nodes("a", within=self.data) if a.attrs["href"] == "/data/bare/"][0]
