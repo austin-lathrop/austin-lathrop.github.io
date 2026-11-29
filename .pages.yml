@@ -193,6 +193,57 @@ content:
         label: About this reporting
         type: text
 
+  - name: charts
+    label: Charts (Data)
+    type: collection
+    path: _charts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, tool, made]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: dek
+        label: Summary
+        type: text
+        description: One line on what the chart shows.
+      - name: embed
+        label: Embed code or share link
+        type: text
+        required: true
+        description: "In Datawrapper: Publish, then Embed. In Flourish: Export & publish, then Embed. Copy all of it and paste it here. A share link also works."
+      - name: preview
+        label: Preview image for the home page
+        type: image
+        description: "A picture of the chart for its tile. Datawrapper: Publish, then Export as PNG. Flourish: the thumbnail in your project list. Leave blank to show the title instead."
+        options:
+          media: images
+          path: assets/images/charts
+      - name: preview_alt
+        label: Preview description (for screen readers)
+        type: string
+      - name: tool
+        label: Made with
+        type: string
+        description: For example, Datawrapper or Flourish.
+      - name: data_source
+        label: Data source
+        type: string
+        description: For example, U.S. Bureau of Labor Statistics.
+      - name: made
+        label: Date made
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: notes
+        label: About this chart
+        type: text
+        description: Optional. What question it answers, or how you built it.
+
   - name: videos
     label: Videos
     type: file

@@ -99,6 +99,18 @@ class PagesCmsConfigTest(unittest.TestCase):
         self.assertTrue([f for f in frames if f["name"] == "image"][0].get("required"))
 
 
+    def test_chart_form(self):
+        charts = entry(self.cfg, "charts")
+        self.assertEqual(charts["path"], "_charts")
+        self.assertEqual(charts["filename"], "{year}-{month}-{day}-{primary}.md")
+        self.assertEqual(names(charts["fields"]),
+                         {"title", "dek", "embed", "preview", "preview_alt", "tool", "data_source", "made", "notes"})
+        req = {f["name"] for f in charts["fields"] if f.get("required")}
+        self.assertEqual(req, {"title", "embed"})
+        embed = [f for f in charts["fields"] if f["name"] == "embed"][0]
+        self.assertIn(embed["type"], ("code", "text"))
+
+
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
 class CmsEdgeCasesTest(unittest.TestCase):
     def test_future_dated_story_still_published(self):

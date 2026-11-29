@@ -50,6 +50,19 @@ These sections stay hidden on the site until you add your first one.
   - **inset**: smaller.
 - **Videos → Add.** Paste a YouTube or Vimeo link and it plays on the page. Switch on **Feature as the large video** for your best one.
 
+## Add a chart (Data section)
+
+1. In Datawrapper, open the chart and go to **Publish → Embed**. In Flourish, go to **Export & publish → Embed**. Copy all of the code.
+2. In Pages CMS, click **Charts (Data) → Add an entry**.
+3. Give it a **Title**, paste the code into **Embed code or share link**, and add a one-line **Summary**.
+4. Optional:
+   - **Preview image for the home page** (a PNG of the chart)
+   - **Made with**
+   - **Data source**
+   - **Date made**
+   - **About this chart**
+5. Click **Save**. The chart gets its own interactive page, and a tile appears in the Data section. The section and its menu link show up once you have at least one chart.
+
 ## If something looks wrong
 
 - Changes take about a minute to appear. Refresh the page after that.
