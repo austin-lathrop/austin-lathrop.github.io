@@ -9,8 +9,7 @@ PROFILE_KEYS = {"name", "opening_line", "availability", "email", "linkedin", "po
 STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "image_alt", "image_caption",
               "image_credit", "photos", "body"}
 STORY_PHOTO_KEYS = {"image", "alt", "caption", "credit", "after_paragraph"}
-ESSAY_KEYS = {"title", "dek", "location", "dates", "outlet", "published_url", "cover", "frames", "reporting_note"}
-FRAME_KEYS = {"image", "alt", "caption", "credit", "layout"}
+PHOTO_KEYS = {"image", "alt", "caption", "credit", "link"}
 VIDEO_KEYS = {"title", "outlet", "year", "runtime", "role", "url", "lead"}
 
 
@@ -45,9 +44,9 @@ class PagesCmsConfigTest(unittest.TestCase):
         stories = entry(self.cfg, "stories")["fields"]
         self.assertEqual(names(stories), STORY_KEYS)
         self.assertEqual(names(subfields(stories, "photos")), STORY_PHOTO_KEYS)
-        essays = entry(self.cfg, "essays")["fields"]
-        self.assertEqual(names(essays), ESSAY_KEYS)
-        self.assertEqual(names(subfields(essays, "frames")), FRAME_KEYS)
+        photos = entry(self.cfg, "photos")
+        self.assertTrue(photos.get("list"))
+        self.assertEqual(names(photos["fields"]), PHOTO_KEYS)
         videos = entry(self.cfg, "videos")
         self.assertTrue(videos.get("list"))
         self.assertEqual(names(videos["fields"]), VIDEO_KEYS)
@@ -56,7 +55,8 @@ class PagesCmsConfigTest(unittest.TestCase):
         self.assertEqual(entry(self.cfg, "profile")["path"], "_data/profile.yml")
         self.assertEqual(entry(self.cfg, "videos")["path"], "_data/videos.yml")
         self.assertEqual(entry(self.cfg, "stories")["path"], "_stories")
-        self.assertEqual(entry(self.cfg, "essays")["path"], "_essays")
+        self.assertEqual(entry(self.cfg, "photos")["path"], "_data/photos.yml")
+        self.assertEqual([c for c in self.cfg["content"] if c["name"] == "essays"], [])
 
     def test_media_config(self):
         media = {m["name"]: m for m in self.cfg["media"]}
@@ -76,14 +76,13 @@ class PagesCmsConfigTest(unittest.TestCase):
         req = {f["name"] for f in entry(self.cfg, "stories")["fields"] if f.get("required")}
         self.assertEqual(req, {"headline", "outlet", "date", "original_url"})
 
-    def test_frame_layout_values_match_template(self):
-        frames = subfields(entry(self.cfg, "essays")["fields"], "frames")
-        layout = [f for f in frames if f["name"] == "layout"][0]
-        self.assertEqual(layout["options"]["values"], ["full", "pair", "inset"])
+    def test_carousel_photos_upload_to_their_folder(self):
+        img = [f for f in entry(self.cfg, "photos")["fields"] if f["name"] == "image"][0]
+        self.assertEqual(img["options"], {"media": "images", "path": "assets/images/photos"})
 
 
     def test_link_fields_require_https(self):
-        pairs = [("stories", None, "original_url"), ("essays", None, "published_url"),
+        pairs = [("stories", None, "original_url"), ("photos", None, "link"),
                  ("profile", None, "linkedin"), ("videos", None, "url")]
         for entry_name, _, field in pairs:
             f = [x for x in entry(self.cfg, entry_name)["fields"] if x["name"] == field][0]
@@ -95,8 +94,8 @@ class PagesCmsConfigTest(unittest.TestCase):
         self.assertTrue(img.get("required"))
         num = [f for f in photos if f["name"] == "after_paragraph"][0]
         self.assertEqual(num["options"]["min"], 1)
-        frames = subfields(entry(self.cfg, "essays")["fields"], "frames")
-        self.assertTrue([f for f in frames if f["name"] == "image"][0].get("required"))
+        carousel = entry(self.cfg, "photos")["fields"]
+        self.assertTrue([f for f in carousel if f["name"] == "image"][0].get("required"))
 
 
     def test_chart_form(self):

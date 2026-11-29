@@ -31,18 +31,30 @@ class PopulatedSectionsTest(unittest.TestCase):
     def test_nav_shows_new_sections(self):
         self.assertEqual(nav_labels(self.home), ["Writing", "Photo", "Data", "Video", "About"])
 
-    def test_essay_grid_and_page(self):
+    def carousel(self):
         photo = self.home.nodes("section", id="photo")
         self.assertEqual(len(photo), 1)
-        self.assertIn("/photo/flood-season/", [a.attrs["href"] for a in self.home.nodes("a", within=photo[0])])
-        page = load("photo/flood-season/index.html")
-        frames = page.nodes("div", cls="frames")[0]
-        self.assertEqual(len(page.nodes("figure", within=frames)), 5)
-        pairs = page.nodes("div", cls="pair", within=frames)
-        self.assertEqual(len(pairs), 1)
-        self.assertEqual(len(page.nodes("figure", within=pairs[0])), 2)
-        self.assertEqual(len(page.nodes("figure", cls="inset", within=frames)), 1)
-        self.assertIn("Test fixture reporting note.", page.text())
+        return photo[0], self.home.nodes("figure", cls="slide", within=photo[0])
+
+    def test_carousel_skips_item_without_image(self):
+        photo, slides = self.carousel()
+        self.assertEqual(len(slides), 3)
+        self.assertNotIn("must be skipped", photo.text())
+        self.assertNotIn('src=""', self.home.raw)
+
+    def test_carousel_caption_escaped_and_link_gets_scheme(self):
+        photo, slides = self.carousel()
+        self.assertIn("Fixture caption with &lt;b&gt;markup&lt;/b&gt;.", self.home.raw)
+        self.assertNotIn("<b>markup</b>", self.home.raw)
+        links = self.home.nodes("a", cls="project-link", within=slides[0])
+        self.assertEqual([a.attrs["href"] for a in links], ["https://example.com/fixture-project"])
+        self.assertIn("Photo: Fixture", slides[0].text())
+
+    def test_image_only_slides_have_no_caption(self):
+        _, slides = self.carousel()
+        for s in slides[1:]:
+            self.assertEqual(self.home.nodes("figcaption", within=s), [])
+            self.assertEqual(self.home.nodes("img", within=s)[0].attrs.get("alt"), "")
 
     def test_video_embeds(self):
         video = self.home.nodes("section", id="video")[0]
@@ -60,11 +72,6 @@ class PopulatedSectionsTest(unittest.TestCase):
             empty = [n for n in self.home.nodes(tag, within=video) if not n.text()]
             self.assertEqual(empty, [], f"empty <{tag}> in Video section")
         self.assertNotIn(", 2026", [n.text()[:6] for n in self.home.nodes("p", within=video)])
-
-    def test_blank_essay_cover_and_location(self):
-        photo = self.home.nodes("section", id="photo")[0]
-        texts = [p.text() for p in self.home.nodes("p", within=photo)]
-        self.assertFalse(any(t.startswith(",") for t in texts), texts)
 
     def test_lead_video_first(self):
         video = self.home.nodes("section", id="video")[0]

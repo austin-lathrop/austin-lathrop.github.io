@@ -118,80 +118,40 @@ content:
           media: images
           path: assets/images/stories
 
-  - name: essays
-    label: Photo essays
-    type: collection
-    path: _essays
-    format: yaml-frontmatter
-    filename: "{primary}.md"
-    view:
-      primary: title
-      fields: [title, location, dates]
+  - name: photos
+    label: Photo carousel
+    type: file
+    path: _data/photos.yml
+    format: yaml
+    list: true
     fields:
-      - name: title
-        label: Title
-        type: string
+      - name: image
+        label: Photo
+        type: image
         required: true
-      - name: dek
-        label: Summary
+        description: Use your own photo or design work. On iPhone, tap Options when you share the photo and turn off Location.
+        options:
+          media: images
+          path: assets/images/photos
+      - name: alt
+        label: Description (for screen readers)
+        type: string
+        description: Describe what is in the photo in one sentence.
+      - name: caption
+        label: Caption
         type: text
-      - name: location
-        label: Where
+        description: "AP style: who, what, where and when. For example: Cattle graze at CAM Ranches in Crawford on Sept. 24, 2026."
+      - name: credit
+        label: Credit
         type: string
-      - name: dates
-        label: When
-        type: string
-        description: For example, March to May 2026.
-      - name: outlet
-        label: Published by
-        type: string
-        description: Leave blank for self-assigned work.
-      - name: published_url
-        label: Link to the published version
+        description: "For example: Photo: Austin Lathrop, or Design: Austin Lathrop."
+      - name: link
+        label: Link to the full project
         type: string
         pattern:
           regex: "^https?://"
           message: Start the link with https://
-      - name: cover
-        label: Cover photo
-        type: image
-        required: true
-        description: Shown on the home page grid, cropped to a 3:2 rectangle.
-        options:
-          media: images
-          path: assets/images/essays
-      - name: frames
-        label: Photos
-        type: object
-        list: true
-        description: In the order they should appear.
-        fields:
-          - name: image
-            label: Photo
-            type: image
-            required: true
-            options:
-              media: images
-              path: assets/images/essays
-          - name: alt
-            label: Description (for screen readers)
-            type: string
-          - name: caption
-            label: Caption
-            type: text
-            description: "AP style: place and date first, then who and what."
-          - name: credit
-            label: Credit
-            type: string
-          - name: layout
-            label: Layout
-            type: select
-            description: "full: one photo across the page. pair: two in a row (use on two photos back to back). inset: a narrower, quieter frame."
-            options:
-              values: [full, pair, inset]
-      - name: reporting_note
-        label: About this reporting
-        type: text
+        description: Optional. Adds a "See the full project" link under the caption.
 
   - name: charts
     label: Charts (Data)

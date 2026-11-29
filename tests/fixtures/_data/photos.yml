@@ -1,0 +1,13 @@
+- image: /assets/images/photos/trail-creek.jpg
+  alt: Fixture full item.
+  caption: Fixture caption with <b>markup</b>.
+  credit: "Photo: Fixture"
+  link: example.com/fixture-project
+- image: /assets/images/photos/jaguar-logo.jpg
+- image: ""
+  caption: Fixture item with no image must be skipped.
+- image: /assets/images/photos/roof-melting-ice.jpg
+  alt: ""
+  caption: ""
+  credit: ""
+  link: ""
