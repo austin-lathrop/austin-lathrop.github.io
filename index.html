@@ -101,15 +101,16 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- assign charts = site.charts | reverse -%}
-  {%- if charts.size > 0 %}
+  {%- capture chart_order %}{% include chart-order.html %}{% endcapture -%}
+  {%- assign chart_urls = chart_order | strip | split: "|" -%}
+  {%- if site.charts.size > 0 %}
   <section class="section" id="data">
     <div class="section-head">
       <h2>Data</h2>
       <p>Charts and maps. Each opens live, so you can explore the data.</p>
     </div>
     <div class="essays charts">
-      {%- for c in charts %}
+      {%- for u in chart_urls %}{% for c in site.charts %}{% if c.url == u %}
       <a href="{{ c.url | relative_url }}">
         {%- if c.preview and c.preview != "" %}
         <img class="chart-preview" src="{{ c.preview | relative_url }}" alt="{{ c.preview_alt | default: c.title | escape }}" loading="lazy">
@@ -123,7 +124,7 @@ layout: default
         <p>{% if has_tool %}{{ c.tool | escape }}{% endif %}{% if has_tool and has_src %}, data from {% elsif has_src %}Data from {% endif %}{% if has_src %}{{ c.data_source | escape }}{% endif %}</p>
         {%- endif %}
       </a>
-      {%- endfor %}
+      {%- endif %}{% endfor %}{% endfor %}
     </div>
   </section>
   {%- endif %}

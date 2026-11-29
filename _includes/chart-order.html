@@ -1,0 +1,13 @@
+{%- comment -%}
+Outputs chart URLs joined by "|": newest "date made" first; charts with no (or an unreadable) date after,
+most recently added first. Keys are plain text, so a mix of dates, text and blanks can never break the build.
+{%- endcomment -%}
+{%- assign keys = "" -%}
+{%- for c in site.charts -%}
+  {%- assign k = c.made | date: "%Y%m%d" -%}
+  {%- assign ksize = k | size -%}
+  {%- if ksize != 8 -%}{%- assign k = "00000000" -%}{%- endif -%}
+  {%- assign keys = keys | append: k | append: "~" | append: c.path | append: "~" | append: c.url | append: "|" -%}
+{%- endfor -%}
+{%- assign sorted = keys | split: "|" | sort | reverse -%}
+{%- for e in sorted -%}{%- if e != "" -%}{{ e | split: "~" | last }}{% unless forloop.last %}|{% endunless %}{%- endif -%}{%- endfor -%}

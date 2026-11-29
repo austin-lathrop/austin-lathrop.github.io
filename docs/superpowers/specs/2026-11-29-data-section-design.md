@@ -1,7 +1,7 @@
 # Data section: design (short)
 
 Date: 2026-11-29
-Status: awaiting owner approval
+Status: built and live 2026-11-29 (owner gave the go-ahead by sending chart embeds)
 
 ## Why
 

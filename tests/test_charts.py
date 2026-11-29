@@ -1,6 +1,6 @@
 import unittest
 
-from sitelib import fixtures_on, load
+from sitelib import ROOT, fixtures_on, load
 
 
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
@@ -44,6 +44,8 @@ class ChartPagesTest(unittest.TestCase):
         page = load("data/bare/index.html")
         nxt = page.find_all("a", cls="next")
         self.assertEqual(len(nxt), 1)
+        older = load("data/raw-code/index.html").find_all("a", cls="next")
+        self.assertEqual(older[0]["attrs"]["href"], "/data/older/")
 
 
 @unittest.skipIf(fixtures_on(), "real content only")
@@ -57,6 +59,12 @@ class OwnerChartsTest(unittest.TestCase):
         for slug, marker in checks.items():
             page = load(f"data/{slug}/index.html")
             self.assertIn(marker, page.raw, slug)
+
+    def test_descriptions_match_chart_data(self):
+        for path in ("_charts/2026-11-29-ground-beef-prices.md", "_stories/2026-10-07-beef-prices.md"):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            self.assertNotIn("$4.21 in 2016", text, path)
+        self.assertIn("$4.25 in 2016", (ROOT / "_charts/2026-11-29-ground-beef-prices.md").read_text(encoding="utf-8"))
 
     def test_home_tiles_have_previews(self):
         home = load("index.html")
@@ -74,7 +82,8 @@ class DataGridTest(unittest.TestCase):
         self.data = self.home.nodes("section", id="data")[0]
 
     def test_data_grid_tiles(self):
-        fixtures = ["/data/bare/", "/data/flourish-link/", "/data/dw-link/", "/data/raw-code/"]
+        # Newest "date made" first; undated (or unreadable dates) after, most recently added first.
+        fixtures = ["/data/raw-code/", "/data/older/", "/data/odd-date/", "/data/bare/", "/data/flourish-link/", "/data/dw-link/"]
         hrefs = [a.attrs["href"] for a in self.home.nodes("a", within=self.data) if a.attrs["href"] in fixtures]
         self.assertEqual(hrefs, fixtures)
 

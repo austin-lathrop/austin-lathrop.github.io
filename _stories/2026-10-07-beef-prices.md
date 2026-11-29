@@ -11,7 +11,7 @@ image_caption: "Cattle graze in the pastures at CAM Ranches in Crawford last wee
 image_credit: "Photo: Austin Lathrop/The Oglethorpe Echo"
 photos:
   - image: /assets/images/stories/beef-ground-beef-prices-chart.png
-    alt: "Line chart: the average August price of a pound of ground beef rose from $4.21 in 2016 to $7.16 in 2026."
+    alt: "Line chart: the average August price of a pound of ground beef rose from $4.25 in 2016 to $7.16 in 2026."
     caption: "Average price of a pound of ground beef each August, 2016 to 2026. Source: U.S. Bureau of Labor Statistics."
     credit: "Chart: Austin Lathrop"
     after_paragraph: 3

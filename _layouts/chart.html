@@ -1,10 +1,12 @@
 ---
 layout: default
 ---
-{%- assign all = site.charts | reverse -%}
-{%- for c in all -%}{%- if c.url == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- capture chart_order %}{% include chart-order.html %}{% endcapture -%}
+{%- assign all = chart_order | strip | split: "|" -%}
+{%- for u in all -%}{%- if u == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
 {%- assign next_i = i | modulo: all.size -%}
-{%- assign next = all[next_i] -%}
+{%- assign next_url = all[next_i] -%}
+{%- for c in site.charts -%}{%- if c.url == next_url -%}{%- assign next = c -%}{%- endif -%}{%- endfor -%}
 <main class="wrap">
   <a class="back" href="{{ '/' | relative_url }}#data">Back to all charts</a>
 
