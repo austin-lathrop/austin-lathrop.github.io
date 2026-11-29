@@ -36,10 +36,10 @@ The owner wants editors to see their photography at a glance on the home page, w
 
 - **Source images:** the chat attachments, plus the NEF converted from the original.
   - Every file is re-encoded with all metadata dropped (the iPhone originals carry GPS), applying rotation first.
-  - The long edge is capped at 2000px. Photos are saved as JPEG; the Mental Health page design stays PNG because it has small text.
+  - The long edge is capped at 1600px. Photos are saved as JPEG; the Mental Health page design stays PNG because it has small text.
 - **Captions:** AP style, from facts in the owner's published stories (beef, Plowshare, de-icing) or visible in the photo. Unknown names are left out.
 - **Credits:** "Photo: Austin Lathrop" on photos, "Design: Austin Lathrop" on the page design and the logo.
-- **Frame size:** at most 680px tall on a computer, and 4:5 on phones. Photos that don't fit those proportions get light gray bars at the sides or top.
+- **Frame size:** at most 680px tall on a computer, and square on phones (half the set is landscape). Photos that don't fit those proportions get light gray bars at the sides or top.
 - **The old address `/photo/mental-health-in-focus/` stops working.** The site is days old, so there is no redirect.
 
 ## Non-goals

@@ -8,8 +8,8 @@
     if (!track || !controls) return;
     var slides = Array.prototype.slice.call(track.querySelectorAll(".slide"));
     if (slides.length < 2) return;
-    var prev = controls.querySelector(".prev");
-    var next = controls.querySelector(".next");
+    var prev = controls.querySelector(".carousel-prev");
+    var next = controls.querySelector(".carousel-next");
     var now = controls.querySelector(".now");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -91,9 +91,9 @@ layout: default
     </div>
     <div class="carousel" aria-roledescription="carousel" aria-label="Photographs">
       <div class="carousel-controls" hidden>
-        <button type="button" class="prev" aria-controls="photo-track" aria-label="Previous photo">&larr;</button>
+        <button type="button" class="carousel-prev" aria-controls="photo-track" aria-label="Previous photo">&larr;</button>
         <p class="counter" aria-live="polite"><span class="now">1</span> / <span class="total">{{ photo_items.size }}</span></p>
-        <button type="button" class="next" aria-controls="photo-track" aria-label="Next photo">&rarr;</button>
+        <button type="button" class="carousel-next" aria-controls="photo-track" aria-label="Next photo">&rarr;</button>
       </div>
       <div class="carousel-track" id="photo-track" tabindex="0">
         {%- for p in photo_items %}

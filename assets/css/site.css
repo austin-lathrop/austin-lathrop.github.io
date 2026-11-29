@@ -117,7 +117,7 @@ img { max-width: 100%; }
 .slide-frame { height: min(68vh, 680px); background: var(--box); }
 .slide-frame img { width: 100%; height: 100%; object-fit: contain; background: none; }
 .slide figcaption { margin-top: 12px; }
-.project-link { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.project-link { margin-left: 10px; color: var(--accent); font-weight: 600; white-space: nowrap; }
 
 /* Home: chart grid (shares the tile styles) */
 .essays { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
@@ -254,7 +254,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: var(--t-14);
   .clip-img { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 1; }
   .clips h3 { font-size: var(--t-21); }
   .essays { grid-template-columns: 1fr; gap: 28px; }
-  .slide-frame { height: auto; aspect-ratio: 4 / 5; }
+  .slide-frame { height: auto; aspect-ratio: 1 / 1; }
   .carousel-controls { margin: -4px 0 12px; }
   .carousel-track { gap: 16px; }
   .video-lead { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }

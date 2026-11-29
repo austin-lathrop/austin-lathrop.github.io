@@ -40,7 +40,7 @@
   - PNG: assert there is no `eXIf`, `tEXt`, `iTXt` or `zTXt` chunk.
   - Also assert at least one file exists.
 - [ ] Run it: it fails because the folder is missing.
-- [ ] Write the scratchpad script `prep.swift`. It reads each file with ImageIO and calls `CGImageSourceCreateThumbnailAtIndex` with `FromImageAlways`, `WithTransform` and `MaxPixelSize` 2000. It writes JPEG at quality 0.85, or PNG, with no properties.
+- [ ] Write the scratchpad script `prep.swift`. It reads each file with ImageIO and calls `CGImageSourceCreateThumbnailAtIndex` with `FromImageAlways`, `WithTransform` and `MaxPixelSize` 1600. It writes JPEG at quality 0.85, or PNG, with no properties.
 - [ ] Run the script on attachments 3–17 and the NEF, using the filenames in Task 2's data. Run it on the essay PNG too, to strip its metadata.
 - [ ] Run the test: it passes. `mdls` shows no latitude.
 - [ ] Commit the images and the test.
