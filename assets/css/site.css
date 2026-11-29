@@ -191,6 +191,13 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: var(--t-14);
 .closing .next { grid-column: auto; margin-top: 0; }
 .closing .next img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin: 12px 0; }
 
+/* Chart page */
+.chart-title { font-size: var(--t-60); line-height: 1.05; }
+.chart-frame { margin: 0 0 48px; }
+.chart-frame iframe { width: 100%; border: 0; }
+.chart-iframe { display: block; height: 600px; }
+.closing .next img.chart-preview, .chart-preview { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--box); margin: 12px 0; }
+
 /* Phones */
 @media (max-width: 720px) {
   :root { --gutter: 16px; }
@@ -250,6 +257,7 @@ figcaption { margin-top: 10px; font-family: var(--sans); font-size: var(--t-14);
   .credit, .next { grid-column: 1; }
   .essay-head { grid-template-columns: 1fr; gap: 24px; padding: 20px 0 28px; }
   .essay-head h1 { font-size: var(--t-48); margin-bottom: 12px; }
+  .essay-head h1.chart-title { font-size: var(--t-36); }
   .essay-head .dek { font-size: var(--t-18); }
   .facts { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
   .frames { gap: 44px; margin: 0 calc(-1 * var(--gutter)); }

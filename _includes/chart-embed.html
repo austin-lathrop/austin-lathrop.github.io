@@ -1,0 +1,15 @@
+{%- comment -%} Pasted embed code is used exactly as given; a plain share link becomes an iframe. {%- endcomment -%}
+{%- assign code = include.code | strip -%}
+{%- assign first = code | slice: 0 -%}
+{%- if first == "<" -%}
+{{ code }}
+{%- elsif code contains "public.flourish.studio/visualisation/" -%}
+  {%- assign vid = code | split: "visualisation/" | last | split: "/" | first | split: "?" | first -%}
+<iframe src="https://flo.uri.sh/visualisation/{{ vid | escape }}/embed" title="{{ include.title | escape }}" class="chart-iframe" scrolling="no" frameborder="0" loading="lazy"></iframe>
+{%- elsif code != "" -%}
+  {%- capture src %}{% include abs-url.html url=code %}{% endcapture -%}
+<iframe src="{{ src }}" title="{{ include.title | escape }}" class="chart-iframe" scrolling="no" frameborder="0" loading="lazy"></iframe>
+  {%- if code contains "datawrapper.dwcdn.net" %}
+<script>window.addEventListener("message",function(e){var h=e.data&&e.data["datawrapper-height"];if(!h)return;document.querySelectorAll("iframe").forEach(function(f){if(f.contentWindow===e.source){for(var k in h){f.style.height=h[k]+"px";}}});});</script>
+  {%- endif -%}
+{%- endif -%}

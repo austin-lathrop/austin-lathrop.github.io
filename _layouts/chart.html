@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- assign all = site.charts | reverse -%}
+{%- for c in all -%}{%- if c.url == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- assign next_i = i | modulo: all.size -%}
+{%- assign next = all[next_i] -%}
+<main class="wrap">
+  <a class="back" href="{{ '/' | relative_url }}#data">Back to all charts</a>
+
+  <header class="essay-head">
+    <div>
+      <h1 class="chart-title">{{ page.title | escape }}</h1>
+      {%- if page.dek and page.dek != "" %}
+      <p class="dek">{{ page.dek | escape }}</p>
+      {%- endif %}
+    </div>
+    {%- capture facts -%}
+      {%- if page.tool and page.tool != "" %}<div><dt>Made with</dt><dd>{{ page.tool | escape }}</dd></div>{% endif -%}
+      {%- if page.data_source and page.data_source != "" %}<div><dt>Data</dt><dd>{{ page.data_source | escape }}</dd></div>{% endif -%}
+      {%- if page.made and page.made != "" %}<div><dt>Date</dt><dd>{{ page.made | date: "%B %Y" }}</dd></div>{% endif -%}
+    {%- endcapture -%}
+    {%- if facts != "" %}
+    <dl class="facts">{{ facts }}</dl>
+    {%- endif %}
+  </header>
+
+  <div class="chart-frame">
+    {% include chart-embed.html code=page.embed title=page.title %}
+  </div>
+
+  {%- assign has_notes = false -%}{%- if page.notes and page.notes != "" -%}{%- assign has_notes = true -%}{%- endif -%}
+  {%- if has_notes or all.size > 1 %}
+  <section class="closing">
+    <div>
+      {%- if has_notes %}
+      <h2>About this chart</h2>
+      <p>{{ page.notes | escape }}</p>
+      {%- endif %}
+    </div>
+    {%- if all.size > 1 %}
+    <a class="next" href="{{ next.url | relative_url }}">
+      <p>Next chart</p>
+      {%- if next.preview and next.preview != "" %}<img class="chart-preview" src="{{ next.preview | relative_url }}" alt="">{% endif %}
+      <h3>{{ next.title | escape }}</h3>
+    </a>
+    {%- endif %}
+  </section>
+  {%- endif %}
+</main>
+{% include contact.html %}
