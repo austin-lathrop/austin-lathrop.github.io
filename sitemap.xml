@@ -8,11 +8,6 @@ layout: null
     <loc>{{ "/" | absolute_url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
-  {%- for e in site.essays %}
-  <url>
-    <loc>{{ e.url | absolute_url }}</loc>
-  </url>
-  {%- endfor %}
   {%- for c in site.charts %}
   <url>
     <loc>{{ c.url | absolute_url }}</loc>

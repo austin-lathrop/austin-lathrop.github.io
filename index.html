@@ -82,23 +82,40 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- if site.essays.size > 0 %}
+  {%- include photo-list.html -%}
+  {%- if photo_items.size > 0 %}
   <section class="section" id="photo">
     <div class="section-head">
       <h2>Photo</h2>
-      <p>Photo essays. Each opens in full, with captions.</p>
+      <p>Photojournalism and design. Swipe, or use the arrows.</p>
     </div>
-    <div class="essays">
-      {%- for e in site.essays %}
-      <a href="{{ e.url | relative_url }}">
-        {%- if e.cover and e.cover != "" %}<img src="{{ e.cover | relative_url }}" alt="">{% endif %}
-        <h3>{{ e.title | escape }}</h3>
-        {%- capture where %}{% if e.location and e.location != "" %}{{ e.location | escape }}{% endif %}{% if e.outlet and e.outlet != "" %}{% if e.location and e.location != "" %}, {% endif %}for {{ e.outlet | escape }}{% endif %}{% endcapture %}
-        {%- if where != "" %}<p>{{ where }}</p>{% endif %}
-      </a>
-      {%- endfor %}
+    <div class="carousel" aria-roledescription="carousel" aria-label="Photographs">
+      <div class="carousel-controls" hidden>
+        <button type="button" class="prev" aria-controls="photo-track" aria-label="Previous photo">&larr;</button>
+        <p class="counter" aria-live="polite"><span class="now">1</span> / <span class="total">{{ photo_items.size }}</span></p>
+        <button type="button" class="next" aria-controls="photo-track" aria-label="Next photo">&rarr;</button>
+      </div>
+      <div class="carousel-track" id="photo-track" tabindex="0">
+        {%- for p in photo_items %}
+        <figure class="slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
+          <div class="slide-frame"><img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: p.caption | default: '' | strip | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
+          {%- assign cap = p.caption | default: "" | strip -%}
+          {%- assign credit = p.credit | default: "" | strip -%}
+          {%- capture href %}{% include abs-url.html url=p.link %}{% endcapture -%}
+          {%- assign href = href | strip -%}
+          {%- if cap != "" or credit != "" or href != "" %}
+          <figcaption>
+            {%- if cap != "" %}{{ cap | escape }}{% endif %}
+            {%- if credit != "" %} <span class="credit-line">{{ credit | escape }}</span>{% endif %}
+            {%- if href != "" %} <a class="project-link" href="{{ href }}" target="_blank" rel="noopener">See the full project</a>{% endif %}
+          </figcaption>
+          {%- endif %}
+        </figure>
+        {%- endfor %}
+      </div>
     </div>
   </section>
+  <script src="{{ '/assets/js/carousel.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 
   {%- capture chart_order %}{% include chart-order.html %}{% endcapture -%}

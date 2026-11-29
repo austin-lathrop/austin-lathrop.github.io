@@ -7,7 +7,8 @@
       {%- if site.stories.size > 0 %}
       <a href="{{ home }}#writing">Writing</a>
       {%- endif %}
-      {%- if site.essays.size > 0 %}
+      {%- include photo-list.html -%}
+      {%- if photo_items.size > 0 %}
       <a href="{{ home }}#photo">Photo</a>
       {%- endif %}
       {%- if site.charts.size > 0 %}

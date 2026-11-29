@@ -1,0 +1,5 @@
+{%- comment -%} Sets `photo_items`: the carousel photos (from _data/photos.yml) that have an image. Used by the home page and the menu. {%- endcomment -%}
+{%- assign photo_items = "" | split: "" -%}
+{%- for p in site.data.photos -%}
+  {%- if p.image and p.image != "" -%}{%- assign photo_items = photo_items | push: p -%}{%- endif -%}
+{%- endfor -%}

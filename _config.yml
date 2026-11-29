@@ -19,9 +19,6 @@ collections:
   stories:
     output: true
     permalink: /stories/:slug/
-  essays:
-    output: true
-    permalink: /photo/:slug/
   charts:
     output: true
     permalink: /data/:slug/
@@ -41,10 +38,6 @@ defaults:
       type: stories
     values:
       layout: story
-  - scope:
-      type: essays
-    values:
-      layout: essay
   - scope:
       type: charts
     values:

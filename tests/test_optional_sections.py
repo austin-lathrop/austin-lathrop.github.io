@@ -1,6 +1,7 @@
 import unittest
 
 from sitelib import fixtures_on, load, site_dir
+from test_photos import photo_data, with_image
 
 
 def nav_labels(page):
@@ -12,10 +13,12 @@ class SectionVisibilityTest(unittest.TestCase):
     def test_nav_matches_content(self):
         home = load("index.html")
         labels = nav_labels(home)
-        for label, anchor, folder in (("Photo", "photo", "photo"), ("Data", "data", "data")):
-            has_pages = (site_dir() / folder).is_dir()
-            self.assertEqual(label in labels, has_pages, f"{label} link vs pages")
-            self.assertEqual(bool(home.nodes(id=anchor)), has_pages, f"#{anchor} section vs pages")
+        has_charts = (site_dir() / "data").is_dir()
+        self.assertEqual("Data" in labels, has_charts, "Data link vs chart pages")
+        self.assertEqual(bool(home.nodes(id="data")), has_charts, "#data section vs chart pages")
+        has_photos = bool(with_image(photo_data()))
+        self.assertEqual("Photo" in labels, has_photos, "Photo link vs carousel data")
+        self.assertEqual(bool(home.nodes(id="photo")), has_photos, "#photo section vs carousel data")
         self.assertEqual(labels[0], "Writing")
         self.assertEqual(labels[-1], "About")
 

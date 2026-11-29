@@ -78,7 +78,8 @@ class CarouselTest(unittest.TestCase):
 
     def test_counter_total(self):
         counter = self.home.nodes("p", cls="counter", within=self.section)[0]
-        self.assertTrue(counter.text().endswith(f"/ {len(self.items)}"), counter.text())
+        self.assertEqual(self.home.nodes("span", cls="now", within=counter)[0].text(), "1")
+        self.assertEqual(self.home.nodes("span", cls="total", within=counter)[0].text(), str(len(self.items)))
 
     def test_first_eager_rest_lazy(self):
         imgs = self.home.nodes("img", within=self.section)
