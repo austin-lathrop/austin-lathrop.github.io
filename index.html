@@ -99,22 +99,37 @@ layout: default
     {%- if loose > 0 -%}{%- assign set_names = set_names | push: "" -%}{%- endif -%}
     {%- for name in set_names %}
     <div class="photo-set">
-      <h3 class="set-title">{% if name == "" %}More work{% else %}{{ name | escape }}{% endif %}</h3>
+      {%- assign info = nil -%}
+      {%- if name != "" -%}
+        {%- for s in site.data.photo_sets -%}
+          {%- assign sn = s.name | default: "" | strip -%}
+          {%- if sn == name -%}{%- assign info = s -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- assign blurb = info.blurb | default: "" | strip -%}
+      {%- assign story = info.story | default: "" | strip -%}
+      {%- assign story_first = story | slice: 0 -%}
+      {%- if story_first == "/" -%}{%- assign story_href = story | relative_url -%}
+      {%- else -%}{%- capture story_href %}{% include abs-url.html url=story %}{% endcapture -%}{%- assign story_href = story_href | strip -%}{%- endif %}
+      <div class="set-head">
+        <h3 class="set-title">{% if name == "" %}More work{% else %}{{ name | escape }}{% endif %}</h3>
+        {%- if blurb != "" or story_href != "" %}
+        <p class="set-blurb">{{ blurb | escape }}{% if story_href != "" %} <a class="set-story" href="{{ story_href }}">Read the story</a>{% endif %}</p>
+        {%- endif %}
+      </div>
       <div class="photo-row">
         {%- for p in photo_items -%}
         {%- assign n = p.set | default: "" | strip -%}
         {%- if n == name -%}
         {%- assign src = p.image | strip | relative_url -%}
         {%- assign cap = p.caption | default: "" | strip -%}
-        {%- assign credit = p.credit | default: "" | strip -%}
         {%- capture href %}{% include abs-url.html url=p.link %}{% endcapture -%}
         {%- assign href = href | strip %}
         <figure class="tile">
           <a class="photo-link" href="{{ src }}"><img src="{{ src }}" alt="{{ p.alt | default: '' | strip | escape }}" loading="lazy"></a>
-          {%- if cap != "" or credit != "" or href != "" %}
+          {%- if cap != "" or href != "" %}
           <figcaption>
             {%- if cap != "" %}{{ cap | escape }}{% endif %}
-            {%- if credit != "" %} <span class="credit-line">{{ credit | escape }}</span>{% endif %}
             {%- if href != "" %} <a class="project-link" href="{{ href }}" target="_blank" rel="noopener">See the full project</a>{% endif %}
           </figcaption>
           {%- endif %}

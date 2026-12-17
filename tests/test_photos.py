@@ -110,6 +110,26 @@ class PhotoSetsTest(unittest.TestCase):
         self.assertFalse((ROOT / "assets" / "js" / "carousel.js").exists())
         self.assertEqual(len(self.home.nodes("dialog", id="lightbox")), 1)
 
+    def test_no_credit_lines(self):
+        self.assertEqual(self.home.nodes(cls="credit-line", within=self.section), [])
+        self.assertNotIn("Photo: Austin Lathrop", self.section.text())
+
+    def test_every_set_has_a_blurb_and_story_links_work(self):
+        if fixtures_on():
+            self.skipTest("real data only")
+        heads = self.home.nodes("div", cls="set-head", within=self.section)
+        self.assertEqual(len(heads), len(SET_ORDER))
+        for h in heads:
+            blurb = self.home.nodes("p", cls="set-blurb", within=h)
+            self.assertEqual(len(blurb), 1, h.text())
+            self.assertGreater(len(blurb[0].text()), 20, h.text())
+            for a in self.home.nodes("a", cls="set-story", within=h):
+                href = a.attrs["href"]
+                if href.startswith("/"):
+                    self.assertTrue((site_dir() / href.strip("/") / "index.html").is_file(), href)
+        stories = [a.attrs["href"] for a in self.home.nodes("a", cls="set-story", within=self.section)]
+        self.assertEqual(stories, ["/stories/beef-prices/", "/stories/plowshare-tea/", "/stories/athens-de-icing/"])
+
     def test_no_per_photo_pages(self):
         self.assertFalse((site_dir() / "photo").exists())
 

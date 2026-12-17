@@ -64,7 +64,18 @@ class PopulatedSectionsTest(unittest.TestCase):
         self.assertNotIn("<b>markup</b>", self.home.raw)
         links = self.home.nodes("a", cls="project-link", within=tiles[0])
         self.assertEqual([a.attrs["href"] for a in links], ["https://example.com/fixture-project"])
-        self.assertIn("Photo: Fixture", tiles[0].text())
+        self.assertEqual(self.home.nodes(cls="credit-line", within=photo), [])
+
+    def test_set_blurb_escaped_story_link_and_none_for_more_work(self):
+        photo, sets = self.sets()
+        first = self.home.nodes("div", cls="set-head", within=sets[0])[0]
+        self.assertIn("Fixture blurb with &lt;i&gt;markup&lt;/i&gt;.", self.home.raw)
+        self.assertEqual([a.attrs["href"] for a in self.home.nodes("a", cls="set-story", within=first)],
+                         ["https://example.com/fixture-story"])
+        last = self.home.nodes("div", cls="set-head", within=sets[1])[0]
+        self.assertEqual(self.home.nodes("p", cls="set-blurb", within=last), [])
+        self.assertEqual(self.home.nodes("a", cls="set-story", within=last), [])
+        self.assertNotIn("must not show", self.home.raw)
 
     def test_image_only_tiles_have_no_caption(self):
         photo, _ = self.sets()

@@ -148,14 +148,10 @@ content:
         label: Caption
         type: text
         description: "AP style: who, what, where and when. For example: Cattle graze at CAM Ranches in Crawford on Sept. 24, 2026."
-      - name: credit
-        label: Credit
-        type: string
-        description: "For example: Photo: Austin Lathrop, or Design: Austin Lathrop."
       - name: set
         label: Set (assignment name)
         type: string
-        description: Photos with the same set name are shown together under that name. Leave blank to put the photo under More work.
+        description: Photos with the same set name are shown together under that name. Write the set's description under Photo set descriptions. Leave blank to put the photo under More work.
       - name: link
         label: Link to the full project
         type: string
@@ -163,6 +159,27 @@ content:
           regex: "^https?://"
           message: Start the link with https://
         description: Optional. Adds a "See the full project" link under the caption.
+
+  - name: photo_sets
+    label: Photo set descriptions
+    type: file
+    path: _data/photo_sets.yml
+    format: yaml
+    list: true
+    fields:
+      - name: name
+        label: Set name
+        type: string
+        required: true
+        description: Exactly as typed in the Set box on your photos, for example Cam Ranches.
+      - name: blurb
+        label: Description
+        type: text
+        description: "One or two sentences next to the set's heading: the story or event, where and when."
+      - name: story
+        label: Link to the story (optional)
+        type: string
+        description: Adds a "Read the story" link. Use the story's address on your site, like /stories/beef-prices/, or a full link to the outlet.
 
   - name: charts
     label: Charts (Data)

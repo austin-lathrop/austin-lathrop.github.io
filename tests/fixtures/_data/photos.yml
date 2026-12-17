@@ -1,7 +1,6 @@
 - image: /assets/images/photos/trail-creek.jpg
   alt: Fixture full item.
   caption: Fixture caption with <b>markup</b>.
-  credit: "Photo: Fixture"
   link: example.com/fixture-project
   set: " <b>Fix</b> "
 - image: /assets/images/photos/jaguar-logo.jpg
@@ -10,7 +9,6 @@
 - image: /assets/images/photos/roof-melting-ice.jpg
   alt: ""
   caption: ""
-  credit: ""
   link: ""
   set: "<b>Fix</b>"
 - image: "   "

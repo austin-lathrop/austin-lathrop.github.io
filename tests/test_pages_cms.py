@@ -9,7 +9,8 @@ PROFILE_KEYS = {"name", "opening_line", "availability", "email", "linkedin", "po
 STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "lead_embed", "image_alt", "image_caption",
               "image_credit", "photos", "body"}
 STORY_PHOTO_KEYS = {"image", "embed", "alt", "caption", "credit", "after_paragraph"}
-PHOTO_KEYS = {"image", "alt", "caption", "credit", "link", "set"}
+PHOTO_KEYS = {"image", "alt", "caption", "link", "set"}
+PHOTO_SET_KEYS = {"name", "blurb", "story"}
 VIDEO_KEYS = {"title", "outlet", "year", "runtime", "role", "url", "lead"}
 
 
@@ -47,6 +48,10 @@ class PagesCmsConfigTest(unittest.TestCase):
         photos = entry(self.cfg, "photos")
         self.assertTrue(photos.get("list"))
         self.assertEqual(names(photos["fields"]), PHOTO_KEYS)
+        sets = entry(self.cfg, "photo_sets")
+        self.assertTrue(sets.get("list"))
+        self.assertEqual(sets["path"], "_data/photo_sets.yml")
+        self.assertEqual(names(sets["fields"]), PHOTO_SET_KEYS)
         videos = entry(self.cfg, "videos")
         self.assertTrue(videos.get("list"))
         self.assertEqual(names(videos["fields"]), VIDEO_KEYS)

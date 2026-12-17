@@ -6,7 +6,7 @@ Your site lives at **https://austin-lathrop.github.io**. You update it in your w
 
 1. Go to **app.pagescms.org** and sign in with GitHub.
 2. Click the **austin-lathrop.github.io** repository.
-3. The menu on the left has five areas: **Stories**, **Photos**, **Charts (Data)**, **Videos** and **Profile**.
+3. The menu on the left has six areas: **Stories**, **Photos**, **Photo set descriptions**, **Charts (Data)**, **Videos** and **Profile**.
 
 ## Add a new story
 
@@ -48,11 +48,11 @@ The Photo section on your home page shows your photos in sets, one per assignmen
 - **Add a photo:** click **Photos**, then **Add**. Upload the image and fill in:
   - **Description**: one sentence on what's in the photo, for screen readers.
   - **Caption** (optional): AP style. Who, what, where and when.
-  - **Credit**: for example, Photo: Austin Lathrop.
   - **Set (assignment name)**: photos with the same set name show together under that name, for example Cam Ranches. Type it exactly the same each time. Leave it blank to put the photo under "More work" at the end.
   - **Link to the full project** (optional): adds a "See the full project" link.
 - **Change the order:** drag photos up or down in the list. Sets appear in the order of their first photo in the list.
 - **Remove a photo:** delete its row in the list.
+- **Describe a set:** click **Photo set descriptions**, then **Add**. Type the **Set name** exactly as it appears on the photos, then one or two sentences on the story or event, where and when. Add **Link to the story** to show a "Read the story" link, for example /stories/beef-prices/.
 
 Before you upload an iPhone photo, turn off its location: tap **Options** at the top of the share sheet and switch off **Location**.
 

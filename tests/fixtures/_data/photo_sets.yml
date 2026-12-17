@@ -1,0 +1,5 @@
+- name: "<b>Fix</b>"
+  blurb: Fixture blurb with <i>markup</i>.
+  story: example.com/fixture-story
+- name: Unused set
+  blurb: Fixture blurb for a set with no photos must not show.
