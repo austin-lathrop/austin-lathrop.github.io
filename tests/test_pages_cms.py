@@ -8,7 +8,7 @@ PROFILE_KEYS = {"name", "opening_line", "availability", "email", "linkedin", "po
                 "contact_heading", "outlets", "about", "skills"}
 STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "image_alt", "image_caption",
               "image_credit", "photos", "body"}
-STORY_PHOTO_KEYS = {"image", "alt", "caption", "credit", "after_paragraph"}
+STORY_PHOTO_KEYS = {"image", "embed", "alt", "caption", "credit", "after_paragraph"}
 PHOTO_KEYS = {"image", "alt", "caption", "credit", "link"}
 VIDEO_KEYS = {"title", "outlet", "year", "runtime", "role", "url", "lead"}
 
@@ -91,7 +91,7 @@ class PagesCmsConfigTest(unittest.TestCase):
     def test_photo_rows_need_an_image_and_number_starts_at_one(self):
         photos = subfields(entry(self.cfg, "stories")["fields"], "photos")
         img = [f for f in photos if f["name"] == "image"][0]
-        self.assertTrue(img.get("required"))
+        self.assertFalse(img.get("required"), "a chart row has no image")
         num = [f for f in photos if f["name"] == "after_paragraph"][0]
         self.assertEqual(num["options"]["min"], 1)
         carousel = entry(self.cfg, "photos")["fields"]

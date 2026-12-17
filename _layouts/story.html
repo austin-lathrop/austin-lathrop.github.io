@@ -44,25 +44,22 @@ layout: default
         {%- if text == "" and orig != "" %}
         <p><a href="{{ orig }}" target="_blank" rel="noopener">Read the full story at {{ page.outlet | escape }}</a></p>
         {%- endif -%}
-        {%- assign parts = content | split: "</p>" -%}
-        {%- comment -%} Paragraph numbers from the editor may be blank, 0, text ("2") or fractional: normalise once, and anything that is not 1..paragraph count goes at the end. {%- endcomment -%}
+        {%- comment -%} Split the text into blocks: each paragraph, and each whole list, is one block. Photos and charts go after the block number set in the editor. Numbers from the editor may be blank, 0, text ("2") or fractional: normalise once, and anything that is not 1..block count goes at the end. {%- endcomment -%}
+        {%- assign mark = "<!--block-->" -%}
+        {%- assign parts = content | replace: "</p>", "</p><!--block-->" | replace: "</ul>", "</ul><!--block-->" | replace: "</ol>", "</ol><!--block-->" | split: mark -%}
         {%- for part in parts -%}
           {%- assign n = forloop.index -%}
           {{ part }}
-          {%- unless forloop.last -%}</p>
+          {%- unless forloop.last -%}
             {%- for ph in page.photos -%}
               {%- assign ap = ph.after_paragraph | default: 0 | plus: 0 | round -%}
-              {%- if ap == n -%}
-                {% include figure.html src=ph.image alt=ph.alt caption=ph.caption credit=ph.credit class="inline" %}
-              {%- endif -%}
+              {%- if ap == n -%}{% include story-media.html item=ph %}{%- endif -%}
             {%- endfor -%}
           {%- endunless -%}
         {%- endfor -%}
         {%- for ph in page.photos -%}
           {%- assign ap = ph.after_paragraph | default: 0 | plus: 0 | round -%}
-          {%- if ap < 1 or ap >= parts.size -%}
-            {% include figure.html src=ph.image alt=ph.alt caption=ph.caption credit=ph.credit class="inline" %}
-          {%- endif -%}
+          {%- if ap < 1 or ap >= parts.size -%}{% include story-media.html item=ph %}{%- endif -%}
         {%- endfor %}
       </div>
     </div>

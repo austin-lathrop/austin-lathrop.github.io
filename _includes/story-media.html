@@ -1,0 +1,13 @@
+{%- comment -%} One photo or chart inside a story's text. A chart (embed code or share link) wins over an image. {%- endcomment -%}
+{%- assign m = include.item -%}
+{%- assign code = m.embed | default: "" | strip -%}
+{%- if code != "" -%}
+<figure class="inline chart-inline">
+{% include chart-embed.html code=code title=m.alt %}
+{%- if m.caption and m.caption != "" or m.credit and m.credit != "" -%}
+<figcaption>{{ m.caption | escape }}{% if m.credit and m.credit != "" %} <span class="credit-line">{{ m.credit | escape }}</span>{% endif %}</figcaption>
+{%- endif -%}
+</figure>
+{%- else -%}
+{% include figure.html src=m.image alt=m.alt caption=m.caption credit=m.credit class="inline" %}
+{%- endif -%}

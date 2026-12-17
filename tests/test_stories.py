@@ -93,7 +93,7 @@ class StoryPagesTest(unittest.TestCase):
             self.skipTest("fixtures add a 2099 story")
         home = load("index.html")
         clips = home.nodes("ul", cls="clips")[0]
-        self.assertEqual([a.attrs["href"] for a in home.nodes("a", within=clips)][0], "/stories/plowshare-tea/")
+        self.assertEqual([a.attrs["href"] for a in home.nodes("a", within=clips)][0], "/stories/surveillance-pricing/")
 
     def test_every_story_photo_on_home(self):
         home = load("index.html")
@@ -131,7 +131,7 @@ class StoryPagesTest(unittest.TestCase):
         self.assertEqual(len(nxt), 1)
         if not fixtures_on():
             # The oldest story wraps around to the newest one.
-            self.assertEqual(nxt[0]["attrs"]["href"], "/stories/plowshare-tea/")
+            self.assertEqual(nxt[0]["attrs"]["href"], "/stories/surveillance-pricing/")
 
     def test_escaping(self):
         page = load("stories/athens-de-icing/index.html")
@@ -199,6 +199,28 @@ class StoryEdgeCasesTest(unittest.TestCase):
         h1 = self.page.find_all("h1")
         self.assertEqual(h1[0]["text"], "Q&A: \"Quotes\" & 'apostrophes'")
 
+
+class StoryChartsTest(unittest.TestCase):
+    def test_surveillance_pricing_charts_sit_where_published(self):
+        page = load("stories/surveillance-pricing/index.html")
+        raw = page.raw
+        frames = [n.attrs["src"] for n in page.nodes("iframe")]
+        self.assertEqual(frames, ["https://datawrapper.dwcdn.net/13qQL/1/", "https://datawrapper.dwcdn.net/4XM7b/2/"])
+        lyft, states = raw.index("13qQL/1/"), raw.index("4XM7b/2/")
+        self.assertLess(raw.index("neither of us knew why"), lyft)
+        self.assertLess(lyft, raw.index("When Consumer Reports"))
+        self.assertLess(raw.index("collect in the first place"), states)
+        self.assertLess(states, raw.index("What You Can Do"))
+        self.assertEqual(len(page.nodes("ul", within=page.nodes("div", cls="body")[0])), 2)
+        self.assertNotIn("<p></p>", raw)
+        self.assertNotIn("<!--block-->", raw)
+
+    def test_other_stories_photo_positions_unchanged(self):
+        page = load("stories/athens-de-icing/index.html")
+        body = page.nodes("div", cls="body")[0]
+        kids = [c.tag for c in body.element_children()]
+        figs = [i for i, t in enumerate(kids) if t == "figure"]
+        self.assertEqual([kids[:figs[0]].count("p"), kids[:figs[1]].count("p")], [3, 15])
 
 if __name__ == "__main__":
     unittest.main()

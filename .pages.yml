@@ -85,15 +85,18 @@ content:
         label: More photos and charts
         type: object
         list: true
-        description: Extra images placed inside the story text.
+        description: Extra images or interactive charts placed inside the story text.
         fields:
           - name: image
-            label: Photo or chart
+            label: Photo or chart image
             type: image
-            required: true
             options:
               media: images
               path: assets/images/stories
+          - name: embed
+            label: Or an interactive chart (embed code or share link)
+            type: text
+            description: "Paste Datawrapper or Flourish embed code, or a share link. Used instead of the image when filled in."
           - name: alt
             label: Description (for screen readers)
             type: string
@@ -106,7 +109,7 @@ content:
           - name: after_paragraph
             label: Show this photo after paragraph number
             type: number
-            description: Count paragraphs from the top of the story. Leave blank, or use a number past the end, to put the photo at the bottom.
+            description: Count paragraphs from the top of the story; a bulleted list counts as one. Leave blank, or use a number past the end, to put it at the bottom.
             options:
               min: 1
       - name: body
