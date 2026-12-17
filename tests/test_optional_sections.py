@@ -17,8 +17,8 @@ class SectionVisibilityTest(unittest.TestCase):
         self.assertEqual("Data" in labels, has_charts, "Data link vs chart pages")
         self.assertEqual(bool(home.nodes(id="data")), has_charts, "#data section vs chart pages")
         has_photos = bool(with_image(photo_data()))
-        self.assertEqual("Photo" in labels, has_photos, "Photo link vs carousel data")
-        self.assertEqual(bool(home.nodes(id="photo")), has_photos, "#photo section vs carousel data")
+        self.assertEqual("Photo" in labels, has_photos, "Photo link vs photo data")
+        self.assertEqual(bool(home.nodes(id="photo")), has_photos, "#photo section vs photo data")
         self.assertEqual(labels[0], "Writing")
         self.assertEqual(labels[-1], "About")
 
@@ -31,30 +31,46 @@ class PopulatedSectionsTest(unittest.TestCase):
     def test_nav_shows_new_sections(self):
         self.assertEqual(nav_labels(self.home), ["Writing", "Photo", "Data", "Video", "About"])
 
-    def carousel(self):
+    def sets(self):
         photo = self.home.nodes("section", id="photo")
         self.assertEqual(len(photo), 1)
-        return photo[0], self.home.nodes("figure", cls="slide", within=photo[0])
+        return photo[0], self.home.nodes("div", cls="photo-set", within=photo[0])
 
-    def test_carousel_skips_item_without_image(self):
-        photo, slides = self.carousel()
-        self.assertEqual(len(slides), 3)
+    def tiles(self, within):
+        return self.home.nodes("figure", cls="tile", within=within)
+
+    def test_sets_group_by_stripped_name_and_blank_goes_last(self):
+        photo, sets = self.sets()
+        self.assertEqual(len(sets), 2)
+        titles = [self.home.nodes("h3", cls="set-title", within=s)[0].text() for s in sets]
+        self.assertEqual(titles, ["<b>Fix</b>", "More work"])
+        self.assertIn("&lt;b&gt;Fix&lt;/b&gt;", self.home.raw)
+        self.assertNotIn("<b>Fix</b>", self.home.raw)
+        first = [self.home.nodes("img", within=t)[0].attrs["src"] for t in self.tiles(sets[0])]
+        self.assertEqual(first, ["/assets/images/photos/trail-creek.jpg", "/assets/images/photos/roof-melting-ice.jpg"])
+        last = [self.home.nodes("img", within=t)[0].attrs["src"] for t in self.tiles(sets[1])]
+        self.assertEqual(last, ["/assets/images/photos/jaguar-logo.jpg"])
+
+    def test_skips_item_without_image(self):
+        photo, _ = self.sets()
+        self.assertEqual(len(self.tiles(photo)), 3)
         self.assertNotIn("must be skipped", photo.text())
         self.assertNotIn('src=""', self.home.raw)
 
-    def test_carousel_caption_escaped_and_link_gets_scheme(self):
-        photo, slides = self.carousel()
+    def test_caption_escaped_and_link_gets_scheme(self):
+        photo, _ = self.sets()
+        tiles = self.tiles(photo)
         self.assertIn("Fixture caption with &lt;b&gt;markup&lt;/b&gt;.", self.home.raw)
         self.assertNotIn("<b>markup</b>", self.home.raw)
-        links = self.home.nodes("a", cls="project-link", within=slides[0])
+        links = self.home.nodes("a", cls="project-link", within=tiles[0])
         self.assertEqual([a.attrs["href"] for a in links], ["https://example.com/fixture-project"])
-        self.assertIn("Photo: Fixture", slides[0].text())
+        self.assertIn("Photo: Fixture", tiles[0].text())
 
-    def test_image_only_slides_have_no_caption(self):
-        _, slides = self.carousel()
-        for s in slides[1:]:
-            self.assertEqual(self.home.nodes("figcaption", within=s), [])
-            self.assertEqual(self.home.nodes("img", within=s)[0].attrs.get("alt"), "")
+    def test_image_only_tiles_have_no_caption(self):
+        photo, _ = self.sets()
+        for t in self.tiles(photo)[1:]:
+            self.assertEqual(self.home.nodes("figcaption", within=t), [])
+            self.assertEqual(self.home.nodes("img", within=t)[0].attrs.get("alt"), "")
 
     def test_video_embeds(self):
         video = self.home.nodes("section", id="video")[0]

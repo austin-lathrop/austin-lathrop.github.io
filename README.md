@@ -6,7 +6,7 @@ Your site lives at **https://austin-lathrop.github.io**. You update it in your w
 
 1. Go to **app.pagescms.org** and sign in with GitHub.
 2. Click the **austin-lathrop.github.io** repository.
-3. The menu on the left has five areas: **Stories**, **Photo carousel**, **Charts (Data)**, **Videos** and **Profile**.
+3. The menu on the left has five areas: **Stories**, **Photos**, **Charts (Data)**, **Videos** and **Profile**.
 
 ## Add a new story
 
@@ -41,16 +41,17 @@ Click **Profile** to change:
 - **CV (PDF)**: upload a public version without your phone number. The Download CV buttons appear once a file is there.
 - **About paragraphs**, **Skills list** and **Published in** outlets.
 
-## Photo carousel
+## Photos
 
-The Photo section on your home page is one carousel. Visitors swipe through it on a phone, or use the arrow buttons on a computer.
+The Photo section on your home page shows your photos in sets, one per assignment, each under its own heading. Visitors click a photo to see it larger.
 
-- **Add a photo:** click **Photo carousel**, then **Add**. Upload the image and fill in:
+- **Add a photo:** click **Photos**, then **Add**. Upload the image and fill in:
   - **Description**: one sentence on what's in the photo, for screen readers.
-  - **Caption**: AP style. Who, what, where and when.
+  - **Set (assignment name)**: photos with the same set name show together under that name, for example Cam Ranches. Type it exactly the same each time. Leave it blank to put the photo under "More work" at the end.
+  - **Caption** (optional): AP style. Who, what, where and when.
   - **Credit**: for example, Photo: Austin Lathrop.
   - **Link to the full project** (optional): adds a "See the full project" link.
-- **Change the order:** drag photos up or down in the list. The first one is what visitors see first.
+- **Change the order:** drag photos up or down in the list. Sets appear in the order of their first photo in the list.
 - **Remove a photo:** delete its row in the list.
 
 Before you upload an iPhone photo, turn off its location: tap **Options** at the top of the share sheet and switch off **Location**.

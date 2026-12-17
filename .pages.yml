@@ -126,7 +126,7 @@ content:
           path: assets/images/stories
 
   - name: photos
-    label: Photo carousel
+    label: Photos
     type: file
     path: _data/photos.yml
     format: yaml
@@ -152,6 +152,10 @@ content:
         label: Credit
         type: string
         description: "For example: Photo: Austin Lathrop, or Design: Austin Lathrop."
+      - name: set
+        label: Set (assignment name)
+        type: string
+        description: Photos with the same set name are shown together under that name. Leave blank to put the photo under More work.
       - name: link
         label: Link to the full project
         type: string

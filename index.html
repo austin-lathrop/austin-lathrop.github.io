@@ -87,22 +87,30 @@ layout: default
   <section class="section" id="photo">
     <div class="section-head">
       <h2>Photo</h2>
-      <p>Photojournalism and design. Swipe, or use the arrows.</p>
+      <p>Photojournalism and design. Click a photo to see it larger.</p>
     </div>
-    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photographs">
-      <div class="carousel-controls" hidden>
-        <button type="button" class="carousel-prev" aria-controls="photo-track" aria-label="Previous photo">&larr;</button>
-        <p class="counter" aria-live="polite"><span class="now">1</span> / <span class="total">{{ photo_items.size }}</span></p>
-        <button type="button" class="carousel-next" aria-controls="photo-track" aria-label="Next photo">&rarr;</button>
-      </div>
-      <div class="carousel-track" id="photo-track" tabindex="0">
-        {%- for p in photo_items %}
-        <figure class="slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
-          <div class="slide-frame"><img src="{{ p.image | strip | relative_url }}" alt="{{ p.alt | default: '' | strip | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
-          {%- assign cap = p.caption | default: "" | strip -%}
-          {%- assign credit = p.credit | default: "" | strip -%}
-          {%- capture href %}{% include abs-url.html url=p.link %}{% endcapture -%}
-          {%- assign href = href | strip -%}
+    {%- assign set_names = "" | split: "" -%}
+    {%- assign loose = 0 -%}
+    {%- for p in photo_items -%}
+      {%- assign n = p.set | default: "" | strip -%}
+      {%- if n == "" -%}{%- assign loose = loose | plus: 1 -%}
+      {%- else -%}{%- unless set_names contains n -%}{%- assign set_names = set_names | push: n -%}{%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if loose > 0 -%}{%- assign set_names = set_names | push: "" -%}{%- endif -%}
+    {%- for name in set_names %}
+    <div class="photo-set">
+      <h3 class="set-title">{% if name == "" %}More work{% else %}{{ name | escape }}{% endif %}</h3>
+      <div class="photo-row">
+        {%- for p in photo_items -%}
+        {%- assign n = p.set | default: "" | strip -%}
+        {%- if n == name -%}
+        {%- assign src = p.image | strip | relative_url -%}
+        {%- assign cap = p.caption | default: "" | strip -%}
+        {%- assign credit = p.credit | default: "" | strip -%}
+        {%- capture href %}{% include abs-url.html url=p.link %}{% endcapture -%}
+        {%- assign href = href | strip %}
+        <figure class="tile">
+          <a class="photo-link" href="{{ src }}"><img src="{{ src }}" alt="{{ p.alt | default: '' | strip | escape }}" loading="lazy"></a>
           {%- if cap != "" or credit != "" or href != "" %}
           <figcaption>
             {%- if cap != "" %}{{ cap | escape }}{% endif %}
@@ -111,11 +119,19 @@ layout: default
           </figcaption>
           {%- endif %}
         </figure>
+        {%- endif -%}
         {%- endfor %}
       </div>
     </div>
+    {%- endfor %}
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+      <button type="button" class="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-prev" aria-label="Previous photo">&larr;</button>
+      <figure class="lb-figure"><p class="lb-count" aria-live="polite"></p></figure>
+      <button type="button" class="lb-next" aria-label="Next photo">&rarr;</button>
+    </dialog>
   </section>
-  <script src="{{ '/assets/js/carousel.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/photos.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 
   {%- capture chart_order %}{% include chart-order.html %}{% endcapture -%}

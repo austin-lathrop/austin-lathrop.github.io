@@ -17,7 +17,7 @@ def png_chunks(data: bytes):
 
 
 def photo_data():
-    """The carousel list the build used: the fixture copy when fixtures are on and it exists."""
+    """The photo list the build used: the fixture copy when fixtures are on and it exists."""
     path = ROOT / "tests" / "fixtures" / "_data" / "photos.yml"
     if not (fixtures_on() and path.exists()):
         path = ROOT / "_data" / "photos.yml"
@@ -35,7 +35,7 @@ def with_image(items):
 class PhotoFilesTest(unittest.TestCase):
     def test_no_metadata(self):
         files = sorted(p for p in PHOTO_DIR.iterdir() if p.is_file()) if PHOTO_DIR.is_dir() else []
-        self.assertTrue(files, "no carousel images")
+        self.assertTrue(files, "no photo files")
         for f in files:
             data = f.read_bytes()
             if f.suffix.lower() in (".jpg", ".jpeg"):
@@ -57,7 +57,10 @@ class PhotoFilesTest(unittest.TestCase):
             self.assertTrue((ROOT / p["image"].lstrip("/")).is_file(), p["image"])
 
 
-class CarouselTest(unittest.TestCase):
+SET_ORDER = ["Cam Ranches", "Athens public safety", "UGA Miracle Dance Marathon", "Plowshare Tea", "Athens de-icing", "Design"]
+
+
+class PhotoSetsTest(unittest.TestCase):
     def setUp(self):
         self.home = load("index.html")
         self.items = with_image(photo_data())
@@ -65,42 +68,49 @@ class CarouselTest(unittest.TestCase):
             self.skipTest("no photos")
         self.section = self.home.nodes("section", id="photo")[0]
 
-    def slides(self):
-        return self.home.nodes("figure", cls="slide", within=self.section)
+    def tiles(self):
+        return self.home.nodes("figure", cls="tile", within=self.section)
 
-    def test_slide_count_matches_data(self):
-        self.assertEqual(len(self.slides()), len(self.items))
-        labels = [s.attrs.get("aria-label") for s in self.slides()]
-        n = len(self.items)
-        self.assertEqual(labels, [f"{i} of {n}" for i in range(1, n + 1)])
+    def test_sets_in_first_appearance_order(self):
+        if fixtures_on():
+            self.skipTest("real data only")
+        titles = [h.text() for h in self.home.nodes("h3", cls="set-title", within=self.section)]
+        self.assertEqual(titles, SET_ORDER)
 
-    def test_every_slide_has_src_and_alt(self):
-        for img in self.home.nodes("img", within=self.section):
-            self.assertTrue(img.attrs.get("src"), img.attrs)
+    def test_every_photo_once_in_list_order(self):
+        if fixtures_on():
+            self.skipTest("real data only")
+        srcs = [self.home.nodes("img", within=t)[0].attrs["src"] for t in self.tiles()]
+        self.assertEqual(srcs, [p["image"].strip() for p in self.items])
+        self.assertEqual(len(srcs), 17)
+
+    def test_tiles_link_to_image_and_have_alt(self):
+        for t in self.tiles():
+            a = self.home.nodes("a", cls="photo-link", within=t)
+            self.assertEqual(len(a), 1)
+            img = self.home.nodes("img", within=a[0])[0]
+            self.assertEqual(a[0].attrs["href"], img.attrs["src"])
             self.assertIn("alt", img.attrs)
-
-    def test_counter_total(self):
-        counter = self.home.nodes("p", cls="counter", within=self.section)[0]
-        self.assertEqual(self.home.nodes("span", cls="now", within=counter)[0].text(), "1")
-        self.assertEqual(self.home.nodes("span", cls="total", within=counter)[0].text(), str(len(self.items)))
-
-    def test_first_eager_rest_lazy(self):
-        imgs = self.home.nodes("img", within=self.section)
-        self.assertNotEqual(imgs[0].attrs.get("loading"), "lazy")
-        self.assertTrue(all(i.attrs.get("loading") == "lazy" for i in imgs[1:]))
+            self.assertEqual(img.attrs.get("loading"), "lazy")
 
     def test_no_empty_caption_parts(self):
-        for tag in ("figcaption", "p", "a", "span"):
-            empty = [n for n in self.home.nodes(tag, within=self.section) if not n.text() and tag != "a"]
+        for tag in ("figcaption", "span", "h3"):
+            empty = [n for n in self.home.nodes(tag, within=self.section) if not n.text()]
             self.assertEqual(empty, [], f"empty <{tag}>")
-        for a in self.home.nodes("a", within=self.section):
-            self.assertTrue(a.attrs.get("href"), a.attrs)
 
-    def test_script_loaded(self):
-        srcs = [s.attrs.get("src", "") for s in self.home.nodes("script")]
-        self.assertTrue(any("/assets/js/carousel.js?v=" in s for s in srcs), srcs)
+    def test_no_carousel_left(self):
+        for cls in ("carousel", "slide", "slide-frame"):
+            self.assertEqual(self.home.nodes(cls=cls), [], cls)
+        scripts = self.home.nodes("script")
+        srcs = [s.attrs.get("src", "") for s in scripts]
+        self.assertFalse(any("carousel.js" in x for x in srcs), srcs)
+        photos_js = [s for s in scripts if "/assets/js/photos.js?v=" in s.attrs.get("src", "")]
+        self.assertEqual(len(photos_js), 1, srcs)
+        self.assertIn("defer", photos_js[0].attrs)
+        self.assertFalse((ROOT / "assets" / "js" / "carousel.js").exists())
+        self.assertEqual(len(self.home.nodes("dialog", id="lightbox")), 1)
 
-    def test_no_essay_pages(self):
+    def test_no_per_photo_pages(self):
         self.assertFalse((site_dir() / "photo").exists())
 
 

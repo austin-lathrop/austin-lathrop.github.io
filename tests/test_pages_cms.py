@@ -9,7 +9,7 @@ PROFILE_KEYS = {"name", "opening_line", "availability", "email", "linkedin", "po
 STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "lead_embed", "image_alt", "image_caption",
               "image_credit", "photos", "body"}
 STORY_PHOTO_KEYS = {"image", "embed", "alt", "caption", "credit", "after_paragraph"}
-PHOTO_KEYS = {"image", "alt", "caption", "credit", "link"}
+PHOTO_KEYS = {"image", "alt", "caption", "credit", "link", "set"}
 VIDEO_KEYS = {"title", "outlet", "year", "runtime", "role", "url", "lead"}
 
 
@@ -77,8 +77,12 @@ class PagesCmsConfigTest(unittest.TestCase):
         self.assertEqual(req, {"headline", "outlet", "date", "original_url"})
 
     def test_carousel_photos_upload_to_their_folder(self):
-        img = [f for f in entry(self.cfg, "photos")["fields"] if f["name"] == "image"][0]
+        photos = entry(self.cfg, "photos")
+        self.assertEqual(photos["label"], "Photos")
+        img = [f for f in photos["fields"] if f["name"] == "image"][0]
         self.assertEqual(img["options"], {"media": "images", "path": "assets/images/photos"})
+        st = [f for f in photos["fields"] if f["name"] == "set"][0]
+        self.assertEqual(st["type"], "string")
 
 
     def test_link_fields_require_https(self):
