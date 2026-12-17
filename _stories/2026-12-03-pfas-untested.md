@@ -7,7 +7,7 @@ original_url: https://www.theoglethorpeecho.com/local-news/study-toxic-chemicals
 lead: false
 image: /assets/images/stories/pfas-untested-map.png
 image_alt: "Oglethorpe, 30 other counties not tested for PFAS"
-lead_embed: https://datawrapper.dwcdn.net/ZTbwv/4/
+lead_embed: https://datawrapper.dwcdn.net/ZTbwv/5/
 ---
 Toxic “forever chemicals” turned up in every Georgia waterway tested, according to a new nationwide report, but tests weren’t run in Oglethorpe County.
 

@@ -227,7 +227,7 @@ class LeadChartTest(unittest.TestCase):
         page = load("stories/pfas-untested/index.html")
         lead = page.nodes("figure", cls="lead-figure")
         self.assertEqual(len(lead), 1)
-        self.assertEqual([f.attrs["src"] for f in page.nodes("iframe", within=lead[0])], ["https://datawrapper.dwcdn.net/ZTbwv/4/"])
+        self.assertEqual([f.attrs["src"] for f in page.nodes("iframe", within=lead[0])], ["https://datawrapper.dwcdn.net/ZTbwv/5/"])
         self.assertEqual(page.nodes("img", within=lead[0]), [])
         self.assertEqual(page.nodes("iframe", within=lead[0])[0].attrs["loading"], "eager")
         self.assertEqual(len(page.nodes("a", within=page.nodes("div", cls="body")[0])), 7)
