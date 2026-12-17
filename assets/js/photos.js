@@ -22,7 +22,9 @@
       tiles.forEach(function (t) { t.style.flex = ""; t.style.marginRight = ""; });
       return;
     }
-    var W = row.clientWidth;
+    // Whole pixels, minus one, so rounding at odd zoom levels can never push a row's last photo onto its own line.
+    var W = Math.floor(row.getBoundingClientRect().width) - 1;
+    if (W <= 0) return;
     var rs = tiles.map(ratio);
     var n = tiles.length;
     var best = [0], cut = [0];
@@ -78,8 +80,18 @@
     img.addEventListener("load", setRatio);
   });
   layoutAll();
-  window.addEventListener("resize", schedule);
+  // Lay out again whenever a row changes width (window resize, a scrollbar appearing, zoom).
+  if (typeof ResizeObserver === "function") {
+    var ro = new ResizeObserver(schedule);
+    rowsEls.forEach(function (r) { ro.observe(r); });
+  } else {
+    window.addEventListener("resize", schedule);
+  }
   if (phone.addEventListener) phone.addEventListener("change", schedule);
+  // Photos load lazily at first; once the rest of the page has loaded, fetch them all so every row has its
+  // final shape before a visitor scrolls down to it.
+  function loadAll() { links.forEach(function (a) { var i = a.querySelector("img"); if (i) i.loading = "eager"; }); }
+  if (document.readyState === "complete") loadAll(); else window.addEventListener("load", loadAll);
 
   var box = document.getElementById("lightbox");
   if (!box || typeof box.showModal !== "function" || !links.length) return;
@@ -87,13 +99,19 @@
   var count = box.querySelector(".lb-count");
   var big = document.createElement("img");
   figure.insertBefore(big, count);
+  big.addEventListener("load", function () { big.style.visibility = ""; });
+  big.addEventListener("error", function () { big.style.visibility = ""; });
   var index = 0;
   var opener = null;
 
   function show(i) {
     index = (i + links.length) % links.length;
     var thumb = links[index].querySelector("img");
-    big.src = links[index].getAttribute("href");
+    var next = links[index].getAttribute("href");
+    if (big.getAttribute("src") !== next) {
+      big.style.visibility = "hidden"; // don't leave the previous photo up while the next one loads
+      big.src = next;
+    }
     big.alt = thumb ? thumb.alt : "";
     count.textContent = (index + 1) + " / " + links.length;
   }

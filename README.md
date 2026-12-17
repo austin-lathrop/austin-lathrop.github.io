@@ -47,9 +47,9 @@ The Photo section on your home page shows your photos in sets, one per assignmen
 
 - **Add a photo:** click **Photos**, then **Add**. Upload the image and fill in:
   - **Description**: one sentence on what's in the photo, for screen readers.
-  - **Set (assignment name)**: photos with the same set name show together under that name, for example Cam Ranches. Type it exactly the same each time. Leave it blank to put the photo under "More work" at the end.
   - **Caption** (optional): AP style. Who, what, where and when.
   - **Credit**: for example, Photo: Austin Lathrop.
+  - **Set (assignment name)**: photos with the same set name show together under that name, for example Cam Ranches. Type it exactly the same each time. Leave it blank to put the photo under "More work" at the end.
   - **Link to the full project** (optional): adds a "See the full project" link.
 - **Change the order:** drag photos up or down in the list. Sets appear in the order of their first photo in the list.
 - **Remove a photo:** delete its row in the list.
