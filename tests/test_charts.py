@@ -1,6 +1,6 @@
 import unittest
 
-from sitelib import ROOT, fixtures_on, load
+from sitelib import ROOT, fixtures_on, load, site_dir
 
 
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
@@ -55,6 +55,7 @@ class OwnerChartsTest(unittest.TestCase):
             "pfas-testing-georgia": 'id="datawrapper-chart-ZTbwv"',
             "ground-beef-prices": 'id="datawrapper-chart-HXzLU"',
             "patent-trail": 'data-src="visualisation/30649999"',
+            "surveillance-pricing-states": 'src="https://datawrapper.dwcdn.net/4XM7b/2/"',
         }
         for slug, marker in checks.items():
             page = load(f"data/{slug}/index.html")
@@ -70,9 +71,11 @@ class OwnerChartsTest(unittest.TestCase):
         home = load("index.html")
         data = home.nodes("section", id="data")[0]
         srcs = [i.attrs["src"] for i in home.nodes("img", within=data)]
-        self.assertEqual(sorted(srcs), ["/assets/images/charts/ground-beef-prices.png",
-                                        "/assets/images/charts/patent-trail.jpg",
-                                        "/assets/images/charts/pfas-testing-georgia.png"])
+        charts = sorted(p.parent.name for p in (site_dir() / "data").glob("*/index.html"))
+        self.assertEqual(len(srcs), len(charts), "every chart tile has a preview image")
+        for src in srcs:
+            self.assertTrue(src.startswith("/assets/images/charts/"), src)
+            self.assertTrue((ROOT / src.lstrip("/")).is_file(), src)
 
 
 @unittest.skipUnless(fixtures_on(), "needs tests/build_with_fixtures.sh")
