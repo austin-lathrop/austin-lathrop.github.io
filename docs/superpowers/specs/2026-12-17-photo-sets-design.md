@@ -54,3 +54,11 @@ green bars beside a photo or would have to crop it. Austin called it "half baked
 
 Row target height (about 260px desktop), gaps, heading style (reuse the site's small sans label
 style), and exact lightbox chrome.
+
+## Built differently from the plan
+
+Plain CSS flex rows left a lone last photo (Cam Ranches has five horizontal photos) much larger than
+the rest. `photos.js` instead splits each set into rows with a small dynamic-programming pass: every
+row fills the width, rows stay as close as possible to 300px tall, and no row grows past 480px (a
+capped row's last photo is padded so the next row can't slide up). The CSS flex rows remain the
+fallback without JavaScript, and phones (max-width 720px) stack one photo per row.

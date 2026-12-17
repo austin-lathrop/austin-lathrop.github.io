@@ -105,6 +105,7 @@ img { max-width: 100%; }
 .set-title { font: 600 var(--t-14)/1.3 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; }
 .photo-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .photo-row::after { content: ""; flex: 150 1 0; }
+.photo-row.is-laid::after { display: none; }
 .tile { --r: 1.5; flex: calc(var(--r) * 100) 1 calc(var(--r) * 240px); margin: 0; min-width: 0; }
 .photo-link { display: block; cursor: zoom-in; }
 .photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

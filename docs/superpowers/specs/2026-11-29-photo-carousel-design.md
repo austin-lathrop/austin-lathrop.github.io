@@ -1,3 +1,5 @@
+> **Superseded** on 2026-12-17 by `2026-12-17-photo-sets-design.md` (photo sets replace the carousel).
+
 # Photo carousel: design (short)
 
 Date: 2026-11-29
