@@ -25,6 +25,7 @@ New stories appear in date order automatically. You never have to reorder anythi
 ## Add photos to a story
 
 - **Lead photo** (under the headline): upload it in **Lead photo**, then fill in its description, caption and credit.
+- **Interactive chart as the lead**: paste its embed code or share link into **Or an interactive chart as the lead**. Keep a lead photo too (a picture of the chart works): it shows on the home page and in link previews.
 - **Photos or charts inside the text**: under **More photos and charts**, click **Add**. Upload an image, or paste a Datawrapper or Flourish chart's embed code (or share link) into **Or an interactive chart**. Then set **Show this photo after paragraph number**. Count paragraphs from the top of the story; a bulleted list counts as one. If you give a number past the end, it goes at the bottom.
 - **Feature a story at the top of the home page**: switch on **Feature on home page**. The story needs a lead photo, and only the two newest featured stories show large.
 

@@ -6,7 +6,7 @@ from sitelib import ROOT, fixtures_on, site_dir
 
 PROFILE_KEYS = {"name", "opening_line", "availability", "email", "linkedin", "portrait", "portrait_alt", "cv",
                 "contact_heading", "outlets", "about", "skills"}
-STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "image_alt", "image_caption",
+STORY_KEYS = {"headline", "dek", "outlet", "date", "original_url", "lead", "image", "lead_embed", "image_alt", "image_caption",
               "image_credit", "photos", "body"}
 STORY_PHOTO_KEYS = {"image", "embed", "alt", "caption", "credit", "after_paragraph"}
 PHOTO_KEYS = {"image", "alt", "caption", "credit", "link"}

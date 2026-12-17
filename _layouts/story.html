@@ -21,7 +21,15 @@ layout: default
       {%- endif %}
       <p class="byline">By {{ site.data.profile.name | escape }}</p>
     </header>
-    {%- if page.image and page.image != "" %}
+    {%- assign lead_code = page.lead_embed | default: "" | strip -%}
+    {%- if lead_code != "" %}
+    <figure class="lead-figure chart-inline">
+    {% include chart-embed.html code=lead_code title=page.image_alt loading="eager" %}
+    {%- if page.image_caption and page.image_caption != "" or page.image_credit and page.image_credit != "" -%}
+    <figcaption>{{ page.image_caption | escape }}{% if page.image_credit and page.image_credit != "" %} <span class="credit-line">{{ page.image_credit | escape }}</span>{% endif %}</figcaption>
+    {%- endif %}
+    </figure>
+    {%- elsif page.image and page.image != "" %}
     {% include figure.html src=page.image alt=page.image_alt caption=page.image_caption credit=page.image_credit class="lead-figure" %}
     {%- endif %}
 

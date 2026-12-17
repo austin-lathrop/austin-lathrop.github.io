@@ -70,6 +70,10 @@ content:
         options:
           media: images
           path: assets/images/stories
+      - name: lead_embed
+        label: Or an interactive chart as the lead (embed code or share link)
+        type: text
+        description: "Shown under the headline instead of the lead photo. Still add a lead photo (a picture of the chart works) for the home page and link previews."
       - name: image_alt
         label: Lead photo description (for screen readers)
         type: string
