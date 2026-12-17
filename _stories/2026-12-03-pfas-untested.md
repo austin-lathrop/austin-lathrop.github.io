@@ -5,7 +5,7 @@ outlet: "The Oglethorpe Echo"
 date: 2026-12-03
 original_url: https://www.theoglethorpeecho.com/local-news/study-toxic-chemicals-state-water-county-untested
 lead: false
-image: /assets/images/charts/pfas-testing-georgia.png
+image: /assets/images/stories/pfas-untested-map.png
 image_alt: "Oglethorpe, 30 other counties not tested for PFAS"
 lead_embed: https://datawrapper.dwcdn.net/ZTbwv/4/
 ---
